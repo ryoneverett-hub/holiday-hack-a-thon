@@ -427,6 +427,9 @@ const marmot=(svg,joins=true)=>{svg.setAttribute('viewBox','90 -58 1110 800');sv
  const half=q=>{const g=svg.querySelector(q);return{g,throat:g.children[0],tongue:g.children[1],head:g.children[3],hats:[...g.querySelectorAll('.hat')],eyes:[...g.querySelectorAll('.eye')].map((g,i)=>({g,x:q==='.fs'?829:i?318:527,y:q==='.fs'?223:i?190:184}))}};
  const m={svg,all:svg.firstElementChild,side:half('.fs'),front:half('.ff'),face:'',seen:true};if(joins)marmots.push(m);face(m,'right');return m};
 const him=marmot($('him'));
+// A number that changes every frame is set on the elements that read it. On the root, each change restyles the whole page.
+const READS={loud:[$('lines'),$('bub')],hear:[$('mic'),$('frame'),$('ring'),...him.svg.querySelectorAll('.lis')],fill:[$('frame')],puff:[$('poke'),$('bub')],gold:[$('poke')]};
+const vary=(k,v)=>{for(const e of READS[k])e.style.setProperty('--'+k,v)};
 document.querySelectorAll('.row .mar').forEach(s=>marmot(s));
 const turnTo=f=>{if(him.next===f)return;him.next=f;if(calm()){face(him,f);pose(open,0);aim();return}
  him.svg.animate([{transform:'scaleX(1)'},{transform:'scaleX(.08)'}],{duration:80,easing:'ease-in'}).onfinish=()=>{face(him,him.next);pose(open,0);aim();him.svg.animate([{transform:'scaleX(.08)'},{transform:'scaleX(1.06)',offset:.6},{transform:'scaleX(1)'}],{duration:190,easing:'ease-out'})}};
@@ -476,8 +479,8 @@ let target=0,loud=0,open=0,until=0,raf=0,hear=0,turn=0,busy=false,quietAt=0,last
 const yelling=()=>performance.now()<yellEnd;
 let then=0,gait=1;
 const tick=t=>{const dt=clamp((t-then)/1000,0,.25);then=t;frames++;const on=t<until,more=juice(t,dt),goal=Math.max(on?target*(1-.18*Math.abs(Math.sin(t/38))):0,0);open+=(goal-open)*(goal>open?.55:.28);if(!on)loud*=.86;const L=Math.max(loud,hear*.8);
- pose(open,L);root.style.setProperty('--loud',L.toFixed(3));spiky(L);const pace=1+Math.round(L*4)*1.75;if(pace!==gait){gait=pace;for(const a of rows)a.playbackRate=pace}
- if(open>.004||L>.01||on||more)raf=requestAnimationFrame(tick);else{raf=0;open=0;pose(0,0);root.style.setProperty('--loud',0);spiky(0)}};
+ pose(open,L);vary('loud',L.toFixed(3));spiky(L);const pace=1+Math.round(L*4)*1.75;if(pace!==gait){gait=pace;for(const a of rows)a.playbackRate=pace}
+ if(open>.004||L>.01||on||more)raf=requestAnimationFrame(tick);else{raf=0;open=0;pose(0,0);vary('loud',0);spiky(0)}};
 const run=()=>{if(!raf){then=performance.now();raf=requestAnimationFrame(tick)}};
 
 // The combo. Any sustained sound (or typing) earns points, up to 100. Points set the level, 1 to 5:
@@ -503,7 +506,8 @@ const chunk=(x,y,size,fill,star,far=star?170:260)=>{const n=star?10:5,pts=Array.
  e.style.width=size+'px';e.append(svgEl('path',{d:`M${pts}Z`,fill,stroke:'#0d1245','stroke-width':8,'stroke-linejoin':'round'}));$('fx').append(e);
  const a=rnd(-2.9,-.25),d=rnd(.6,1.5)*far,spin=rnd(-260,260),at=(dx,dy,r)=>`translate(${x+dx-size/2}px,${y+dy-size/2}px) rotate(${r}deg)`;
  e.animate([{transform:at(0,0,0)},{transform:at(Math.cos(a)*d,Math.sin(a)*d,spin*.6),offset:.45,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:at(Math.cos(a)*d*1.4,innerHeight*.9,spin)}],{duration:star?rnd(900,1600):rnd(1900,2700),easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>e.remove()};
-const burst=(b,n,far)=>{if(calm())return;for(let i=0;i<n;i++)chunk(b.left+b.width*rnd(.1,.9),b.top+b.height/2,rnd(22,48),pick(SPARK),true,far)};
+// A small screen gets fewer stars: the count follows the screen area.
+const burst=(b,n,far)=>{if(calm())return;n*=clamp(innerWidth*innerHeight/9e5,.45,1);for(let i=0;i<n;i++)chunk(b.left+b.width*rnd(.1,.9),b.top+b.height/2,rnd(22,48),pick(SPARK),true,far)};
 const thump=k=>{if(!calm())for(const e of[$('hero'),$('shout'),document.querySelector('main')])e.animate([{translate:'0 0'},{translate:`${k}px ${-k}px`},{translate:`${-k*.7}px ${k*.6}px`},{translate:`${k*.3}px 0`},{translate:'0 0'}],{duration:320})};
 
 // Cracks run from him to the edges of the screen. Each call adds a set.
@@ -530,7 +534,7 @@ let falling=0;
 const drop=()=>{if(calm()||falling>12)return;falling++;const w=girth()*rnd(.5,.9),s=extra(w).svg,x=rnd(0,innerWidth-w),a=rnd(-40,40),at=(y,r)=>`translate(${x}px,${y}px) rotate(${r}deg)`;
  s.style.transformOrigin='50% 50%';s.animate([{transform:at(-w*1.4,a)},{transform:at(innerHeight+w*.6,a+pick([-300,300]))}],{duration:rnd(1900,3200),easing:'cubic-bezier(.4,.1,.8,.7)'}).onfinish=()=>{falling--;s.remove()}};
 const crowd=t=>{const p=showing()?showFx:streak.on?streak.pts:0;if(p>=28&&t>peepAt){peepAt=t+4200-p*34;peek()}if(p>=50&&t>rainAt){rainAt=t+(p>=75?2400-p*21:1500);drop()}
- if(frames%2)for(const m of peeps)put(m,shape(clamp(Math.max(open,hear)*rnd(.8,1.1))))};
+ const m=peeps[frames%Math.max(peeps.length,2)];if(m)put(m,shape(clamp(Math.max(open,hear)*rnd(.8,1.1))))};
 
 // Lasers. Long ignored, he fires at the microphone button. At the top levels and in a show they go everywhere.
 let mutedAt=performance.now(),nextZap=0,zapEnd=0,hitEl=null;
@@ -549,9 +553,10 @@ const beams=t=>{const s=$('beams'),m=$('mic'),aimed=t<zapEnd&&!mic,p=showing()?s
 const frame=()=>{const w=innerWidth,h=innerHeight,r=24,i=6,half=s=>{const X=k=>w/2+s*k;return`M${w/2} ${h-i}H${X(w/2-i-r)}Q${X(w/2-i)} ${h-i} ${X(w/2-i)} ${h-i-r}V${i+r}Q${X(w/2-i)} ${i} ${X(w/2-i-r)} ${i}H${w/2}`},both=half(1)+half(-1);
  $('frame').innerHTML=`<path class="edge" d="${both}"/><path class="base" d="${both}"/><path class="gloss" d="${both}"/>`+[1,-1].map(s=>['heat','heat core'].map(c=>`<path class="${c}" pathLength="100" d="${half(s)}"/>`).join('')).join('')};
 
-// Songs. Each note: start, length (seconds), semitones, vowel, word. Every singer takes a line of the chord.
-const PARTY=[[0,.15,0,'a','YES!'],[.2,.15,4,'a','YES!'],[.4,.3,7,'e','YES!'],[.85,.2,7,'a','HACKMAN'],[1.1,.2,9,'a','CAN'],[1.35,.3,11,'i','HEAR'],[1.75,1.5,12,'u','YOUUUUU!']];
-const FINALE=[[0,.2,0,'e','LE'],[.25,.2,4,'e','GEN'],[.5,.5,7,'a','DARY!'],[1.15,.2,7,'a','WHAT'],[1.4,.2,9,'a','A'],[1.65,.6,12,'o','VOICE!'],[2.45,.14,12,'a','HACK'],[2.62,.14,12,'a','HACK'],[2.79,.14,14,'a','HACK'],[2.96,.14,16,'a','HACK'],[3.2,1.9,19,'a','HOORAAAAAAY!']];
+// Songs. Each note: start, length (seconds), semitones, vowel, word, power. Every singer takes a line of the chord.
+// Power, 0 to 1 (1 if left out), sets how many sing, how loud, and how big the word flies.
+const PARTY=[[0,.3,-5,'o','oh?',.35],[.45,.3,-1,'o','OH!',.6],[.9,.15,0,'a','YES!'],[1.1,.15,4,'a','YES!'],[1.3,.3,7,'e','YES!'],[1.75,.2,7,'a','HACKMAN'],[2,.2,9,'a','CAN'],[2.25,.3,11,'i','HEAR'],[2.65,1.5,12,'u','YOUUUUU!']];
+const FINALE=[[0,.2,0,'e','LE'],[.25,.2,4,'e','GEN'],[.5,.5,7,'a','DARY!'],[1.15,.2,7,'a','WHAT'],[1.4,.2,9,'a','A'],[1.65,.6,12,'o','VOICE!'],[2.45,.14,12,'a','HACK'],[2.62,.14,12,'a','HACK'],[2.79,.14,14,'a','HACK'],[2.96,.14,16,'a','HACK'],[3.2,1.9,19,'a','HOORAAAAAAY!'],[5.25,.16,19,'i','HIP'],[5.47,.16,19,'i','HIP'],[5.72,1.6,24,'a','HOORAAAAAAAAAAY!']];
 // When you stop talking: one fanfare for each level, longer and bigger every time.
 const CHEERS=[[[0,.14,0,'a','TA'],[.18,.6,7,'a','DAAAA!']],
  [[0,.13,0,'a','TA'],[.17,.13,4,'a','DA'],[.34,.13,7,'a','DA'],[.52,.9,12,'o','HOLLERRR!']],
@@ -560,15 +565,23 @@ const CHEERS=[[[0,.14,0,'a','TA'],[.18,.6,7,'a','DAAAA!']],
  [[0,.18,0,'u','THUN'],[.22,.14,0,'e','DER'],[.42,.18,5,'u','THUN'],[.64,.14,5,'e','DER'],[.84,.2,9,'a','WHAT'],[1.08,.14,9,'a','A'],[1.26,.3,12,'o','VOICE!'],[1.66,1.8,17,'o','THUNDERMOUTH!']]];
 let choir=null,singing=false;
 const silence=()=>{singing=false;if(choir){choir.gain.setTargetAtTime(0,ctx.currentTime,.03);choir=null}};
-const chord=(dest,at,dur,n,v,people,steps=[0,-5,-12])=>steps.forEach((k,i)=>{const p=people[i%people.length].voice;sing(ctx,{in:dest,noise:out.noise},{v,at,dur,pitch:260*2**((n+k)/12),bend:1,loud:.7,gain:1.5,voice:{...p,wobble:.35,grit:Math.max(.3,p.grit)}})});
-const song=async(notes,people)=>{cut();const me=++turn,t0=performance.now()+60,[lastAt,lastDur]=notes.at(-1),end=t0+(lastAt+lastDur)*1000;busy=singing=true;quietAt=0;yellEnd=end-300;root.classList.add('talk');$('bub').classList.remove('hush');$('say').textContent='';fit(notes.reduce((a,n)=>n[4].length>a.length?n[4]:a,''));aim();
- if(vol&&ctx?.state==='running'){choir=ctx.createGain();choir.connect(out.in);for(const[at,dur,n,v]of notes)chord(choir,ctx.currentTime+.06+at,dur,n,v,people)}
- for(const[at,dur,,v,word]of notes){await wait(t0+at*1000-performance.now());if(me!==turn)return false;target=OPEN[v];loud=.95;until=performance.now()+dur*1000;$('say').textContent=word;fling(word,dur>1?1.7:1);thump(dur>1?12:5);run()}
+const chord=(dest,at,dur,n,v,people,steps=[0,-5,-12],power=1)=>steps.forEach((k,i)=>{const p=people[i%people.length].voice;sing(ctx,{in:dest,noise:out.noise},{v,at,dur,pitch:260*2**((n+k)/12),bend:1,loud:.7*power,gain:1.5*power,voice:{...p,wobble:.35,grit:Math.max(.3,p.grit)}})});
+// stage[i] runs when note i starts, so a show can grow in step with its song.
+const song=async(notes,people,stage={})=>{cut();const me=++turn,t0=performance.now()+60,[lastAt,lastDur]=notes.at(-1),end=t0+(lastAt+lastDur)*1000;busy=singing=true;quietAt=0;yellEnd=end-300;root.classList.add('talk');$('bub').classList.remove('hush');$('say').textContent='';fit(notes.reduce((a,n)=>n[4].length>a.length?n[4]:a,''));aim();
+ // Each chord is built one note ahead, and timed from the clock the pictures use. No frame builds the whole song, and a late audio start stays in step.
+ const cue=i=>{if(!notes[i]||!singing||!vol||ctx?.state!=='running')return;const[at,dur,n,v,,p=1]=notes[i];if(!choir){choir=ctx.createGain();choir.connect(out.in)}chord(choir,ctx.currentTime+Math.max(0,t0+at*1000-performance.now())/1000,dur,n,v,people,[0,-5,-12].slice(0,Math.ceil(p*3)),p)};cue(0);
+ for(const[i,[at,dur,,v,word,p=1]]of notes.entries()){await wait(t0+at*1000-performance.now());if(me!==turn)return false;cue(i+1);stage[i]?.();target=OPEN[v];loud=.95*p;until=performance.now()+dur*1000;$('say').textContent=word;fling(word,(dur>1?1.7:1)*(.4+.6*p));thump((dur>1?12:5)*p);run()}
  await wait(end-performance.now()+150);if(me!==turn)return false;busy=singing=false;choir=null;root.classList.remove('talk');return true};
+// Stars shoot up from both bottom corners.
+const fountain=(n,high)=>{for(const left of[0,innerWidth])burst({left,top:innerHeight,width:1,height:0},n,innerHeight*high)};
 const spree=(ms,pts,fx=pts)=>{showEnd=performance.now()+ms;showPts=pts;showFx=fx;run()};
-const party=async from=>{if(calm()){speak(pick(who.ears));return}spree(3700,26,100);burst(from,30,320);for(const left of[0,innerWidth])burst({left,top:innerHeight,width:1,height:0},16,innerHeight*.8);for(let i=0;i<4;i++)setTimeout(peek,i*260);
- if(await song(PARTY,[who,...PEOPLE]))speak(pick(who.ears))};
-const finale=async()=>{streak.best=100;streak.first=false;streak.stop();spree(5600,100);crack();burst(him.svg.getBoundingClientRect(),40,innerHeight*.6);if(await song(FINALE,[who,...PEOPLE]))speak(pick(who.won).replace('{r}','LEGEND!'))};
+// He starts small, while the device is still opening the microphone. The big show starts with the first full note.
+const party=async from=>{if(calm()){speak(pick(who.ears));return}const big=PARTY.findIndex(n=>!(n[5]<1));spree(PARTY[big][0]*1000+3700,12,20);burst(from,8,240);
+ if(await song(PARTY,[who,...PEOPLE],{[big]:()=>{if(!showing())return;spree(3700,26,100);burst(from,30,320);fountain(16,.8);for(let i=0;i<4;i++)setTimeout(peek,i*260)}}))speak(pick(who.ears))};
+// The last note is the payoff: more cracks, star fountains, and every friend at once.
+const finale=async()=>{streak.best=100;streak.first=false;streak.stop();const[at,dur]=FINALE.at(-1);spree((at+dur)*1000+500,100);crack();burst(him.svg.getBoundingClientRect(),40,innerHeight*.6);
+ const glory=()=>{if(!showing())return;crack();burst(him.svg.getBoundingClientRect(),60,innerHeight*.8);fountain(24,1);for(let i=0;i<6;i++)setTimeout(peek,i*140);for(let i=0;i<8;i++)setTimeout(drop,i*110)};
+ if(await song(FINALE,[who,...PEOPLE],{[FINALE.length-1]:glory}))speak(pick(who.won).replace('{r}','LEGEND!'))};
 
 const cheer=async(level,line)=>{if(calm()){speak(line);return}const notes=CHEERS[level],[at,dur]=notes.at(-1);spree((at+dur)*1000+400,[8,22,42,64,90][level]);burst(him.svg.getBoundingClientRect(),10+level*9,240+level*110);for(let i=0;i<level;i++)setTimeout(peek,i*220);if(await song(notes,[who,...PEOPLE].slice(0,level+1)))speak(line)};
 
@@ -599,7 +612,7 @@ const streak={on:false,typed:false,pts:0,best:0,start:0,last:0,heard:0,peak:0,le
 const juice=(t,dt)=>{streak.step(t,dt);const on=t<showEnd,goal=on?showPts:streak.on?streak.pts:0;J.disp=glide(J.disp,goal,dt*(goal?5:2.6));if(J.disp<.02&&!goal)J.disp=0;
  const d=J.disp,zapping=t<zapEnd&&!mic;J.puff=clamp((d-10)/34);J.power=glide(J.power,clamp(((on?showFx:d)-48)/8),dt*7);if(J.power<.01)J.power=0;J.hat=clamp(J.hat+dt*(d>28?1.3:-1.6));J.gold=glide(J.gold,Math.max(J.power,zapping?1:0),dt*9);if(J.gold<.01)J.gold=0;J.eye=Math.max(clamp(d/10)**.6,J.gold*.4);
  if(!goal&&d<45&&$('crack').firstChild)mend();
- for(const[k,v]of[['puff',J.puff],['gold',J.gold],['fill',on?showFx:streak.on?d:0]])root.style.setProperty('--'+k,v.toFixed(2));
+ for(const[k,v]of[['puff',J.puff],['gold',J.gold],['fill',on?showFx:streak.on?d:0]])vary(k,v.toFixed(2));
  blast(t);beams(t);crowd(t);return goal>0||streak.on||d>0||J.hat>0||J.gold>0||J.power>0||zapping||peeps.length>0};
 
 
@@ -715,7 +728,7 @@ const ears=free=>{if(root.classList.contains('live')===free)return;const b=him.s
   const s=document.createElement('span');s.className='fly';s.textContent='POP!';$('fx').append(s);const k=clamp(b.width/900,.3,.8)/2,x=clamp(r.left+dir*w,60,innerWidth-60),pop=(up,s,o)=>({transform:`translate(${x}px,${r.top-up}px) translate(-50%,-50%) scale(${s}) rotate(${dir*9}deg)`,...o});s.animate([pop(10,.05),pop(40,k*1.2,{offset:.3}),pop(70,k,{opacity:1,offset:.75}),pop(80,k,{opacity:0})],{duration:850,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>s.remove()})};
 // Every level display reads the same numbers: --hear for the ring and ear waves, the bars for recent history.
 const bars=[...document.querySelectorAll('.wave')].map(w=>[...w.children]),past=Array(9).fill(0);let hearing=false,barAt=0;
-const show=(l,t)=>{root.style.setProperty('--hear',l.toFixed(2));if(t-barAt<45)return;barAt=t;past.push(l);past.shift();for(const w of bars)w.forEach((b,i)=>b.style.transform=`scaleY(${.14+.86*past[i]})`)};
+const show=(l,t)=>{vary('hear',l.toFixed(2));if(t-barAt<45)return;barAt=t;past.push(l);past.shift();for(const w of bars)w.forEach((b,i)=>b.style.transform=`scaleY(${.14+.86*past[i]})`)};
 const heed=x=>{if(hearing===x)return;hearing=x;root.classList.toggle('hearing',x);if(mic)$('micst').textContent=x?'Hearing you':"I'm all ears!";if(x){$('bub').classList.remove('hush');quietAt=0;$('say').textContent='';fit('HACKMAN MODE!');aim()}else if(home===$('dock'))quietAt=performance.now()+400};
 // A microphone note must be seen: in the menu when the button rides the bar, else scrolled into view under the button.
 const memo=(t,menu=true)=>{$('msg').textContent=t;if(t&&menu&&$('mic').parentNode===$('top'))sheet(true);$('msg').scrollIntoView({block:'nearest'})};
