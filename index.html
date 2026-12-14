@@ -165,6 +165,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 1rem/1.5 Round,system-u
 #time ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:20px}#time li{margin:0}
 #time .big{font-size:clamp(1.6rem,2.5vw,2.2rem);display:block}#time ol b{display:block;margin:6px 0}
 #end{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:end;margin-top:130px}#end small{display:block;font-size:.9rem;padding-bottom:30px;margin-top:20px}
+#praise{display:flex;flex-wrap:wrap;gap:0 .3em;margin-top:26px;padding:.12em 0;min-height:0;border-radius:0;background:none!important;text-align:left;font:400 clamp(2.8rem,6.2vw,5.6rem)/1.08 Bagel,Round,sans-serif;color:var(--lemon);-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill}
+#praise span{white-space:nowrap}#praise i{display:inline-block;font-style:normal;transition:scale .15s cubic-bezier(.16,1,.3,1),color .15s;animation:bob 1.7s ease-in-out infinite;animation-delay:calc(var(--i)*-.11s)}
+#praise i:hover{scale:1.3;color:var(--pink)}@keyframes bob{50%{translate:0 -.1em;rotate:-4deg}}
 @media(max-width:820px){
  body{font-size:17px}
  main section{padding:52px 20px 92px;margin-top:-32px;border-radius:32px 32px 0 0}
@@ -262,7 +265,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 1rem/1.5 Round,system-u
  <li><b>Any sound a person makes.</b> A clear sentence, a hum, a shout, complete mumbo jumbo.</li>
  <li><b>Any form.</b> A screen, an object, a room, a tabletop game, a scene you act out.</li>
  <li><b>Some kind of reaction.</b> The thing, or the world around it, responds to the voice.</li>
- <li><b>Failing.</b> If nobody makes a peep, that is a great story for the wrap-up.</li></ul></div></div></div></section>
+ <li><b>Failing:</b> Think of a situation where staying quiet is reallllly hard.</li></ul></div></div></div></section>
 
 <section id="ask"><div class="in"><h2>Start with a question</h2>
  <p class="lead">Keep the one that bugs you. Tap a card and Hackman will read it to you. Answer him out loud.</p>
@@ -292,6 +295,7 @@ Before you build, ask me up to three questions about the moment I want to create
  <li><b>You don't have to measure anything.</b> The host listens in and checks the microphone input and how loud people get.</li>
  <li>If your build listens for itself, reacting to loudness is simpler than understanding words. Hackman only hears loudness.</li>
  <li>You don't need recordings. Hackman's voice is made in the browser from a buzz, some filters and a little noise.</li>
+ <li><b>Make your own voices?</b> The <a href="https://www.cs.columbia.edu/~hgs/audio/harvard.html">Harvard sentences</a> are 720 short lines built to cover the sounds of English. Read them aloud to record a voice, or play the free <a href="https://www.voiptroubleshooter.com/open_speech/american.html">Open Speech Repository</a> recordings to a build that listens.</li>
  <li>Browsers ask permission before they listen. That pop-up is part of your experience, so plan for it.</li>
  <li>Some AI tools block the microphone in their preview window. If yours does, run the page on your own computer.</li>
  <li>In Chrome, built-in speech recognition normally sends audio to a server. That matters if you go offline.</li>
@@ -317,7 +321,7 @@ It should:
 Instead it: 
 I could use: an idea / a hand / a tester / API credits</pre><button data-c="t3">Copy help post</button>
  <h3 style="margin-top:38px">Test it on one person first</h3><p>Say nothing, and don't explain it. Notice how long they take to make a sound, what the sound is, and what they do just before it.</p>
- <p>API credits and other resources are available from the host. Please keep keys out of the thread.</p></div></div></div></section>
+ <p>API credits and other resources are available from the host.</p></div></div></div></section>
 
 <section id="time"><div class="in"><h2>When it all happens</h2><ol>
  <li><span class="big">Monday, Dec 14</span><b>10:00 to 10:45am</b>Kick-off. The challenge, resources and a fast brainstorm.</li>
@@ -325,6 +329,7 @@ I could use: an idea / a hand / a tester / API credits</pre><button data-c="t3">
  <li><span class="big">Tuesday, Dec 15</span><b>1:00 to 1:45pm</b>Wrap-up. Show it, laugh about it, swap what we learned.</li>
  <li><span class="big">Wednesday, Dec 16</span><b>Optional</b>Friendly Cinco people try what you made, thanks to Nick.</li></ol>
  <div id="end"><div><p class="big" style="font-size:clamp(2.2rem,4.6vw,4rem)">Still here? Say something.</p>
+ <button id="praise" aria-label="All praise Hackman"></button>
  <small>Hackman: cut out, recoloured and animated from photos by <a href="https://commons.wikimedia.org/wiki/File:Yellow-bellied_Marmot_01.jpg">VJAnderson</a> (side) and <a href="https://commons.wikimedia.org/wiki/File:Alpine_Marmot_portrait.jpg">Mfdernoncourt</a> (front), both <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The adapted pictures have the same license.</small></div>
  <div class="perch" id="p-end"></div></div></div></section>
 </main>
@@ -409,6 +414,7 @@ const E=[
 ["Build something with no value whatsoever","Stupid Hackathon, New York, 2014","People had nine hours and no prize to win. Results included an <b>iPad mounted on a face</b> and a device powered by twerking.","What would you make if it could not possibly be useful?",[["Story","https://www.engadget.com/2014-11-28-stupid-hackathon.html"]]],
 ["Play a game without a normal controller","alt.ctrl.GDC, 2019","One game was played with a <b>toilet plunger</b>. Another was an ordinary-looking arcade cabinet that hid a room with a rope, crank, lever and pedals.","What object already tells people what to do with it?",[["All 20 games","https://www.gamedeveloper.com/design/play-these-20-unique-games-at-gdc-2019-s-alt-ctrl-gdc-showcase-"]]]];
 $('exs').innerHTML=E.map(([p,w,a,s,l])=>`<details><summary>${p}</summary><div><div><p>${a}</p><p>${w}. ${l.map(([t,u])=>`<a href="${u}">${t}</a>`).join(', ')}</p></div><p class="you"><span>Ask yourself</span>${s}</p></div></details>`).join('');
+$('praise').innerHTML='ALL PRAISE HACKMAN'.split(' ').map(w=>`<span>${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ');$('praise').querySelectorAll('i').forEach((l,i)=>l.style.setProperty('--i',i));
 const SHOUT=[["AAAAAAAAAAAAH!","SAY SOMETHING!","LET ME HEAR YOU!"],["THIS IS NOT MANDATORY FUN!","DON'T SWEAT IT!","SPEAK UP AND WIN!"]];
 $('shout').innerHTML=SHOUT.map(r=>{const h=[...r,...r].map(t=>`<span class="big">${t}</span><svg class="mar"></svg>`).join('');return`<div class="row"><div>${h}</div><div>${h}</div></div>`}).join('');
 
@@ -537,15 +543,17 @@ const crowd=t=>{const p=showing()?showFx:streak.on?streak.pts:0;if(p>=28&&t>peep
  const m=peeps[frames%Math.max(peeps.length,2)];if(m)put(m,shape(clamp(Math.max(open,hear)*rnd(.8,1.1))))};
 
 // Lasers. Long ignored, he fires at the microphone button. At the top levels and in a show they go everywhere.
-let mutedAt=performance.now(),nextZap=0,zapEnd=0,hitEl=null;
-const zap=ms=>{if(calm()||mic||root.classList.contains('intro'))return;const b=$('mic').getBoundingClientRect(),h=him.svg.getBoundingClientRect();turnTo(b.left+b.width/2>h.left+h.width/2?'right':'left');if(performance.now()-mutedAt<SULK)return;zapEnd=performance.now()+ms;run();
- if(vol&&ctx?.state==='running'){const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(140,t+.3);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(out.in);o.start(t);o.stop(t+.33)}};
-const beams=t=>{const s=$('beams'),m=$('mic'),aimed=t<zapEnd&&!mic,p=showing()?showFx:streak.on?streak.pts:0,wild=calm()?0:p>=100?8:p>=75?2+Math.round((p-75)/5):J.power>.6&&p>=50&&(showing()||t%4000<900)?2:0;
+// In a sweep, both beams turn one full circle around the page, starting straight up.
+const SWEEP=2000;
+let mutedAt=performance.now(),nextZap=0,zapEnd=0,sweepEnd=0,hitEl=null;
+const pew=()=>{if(vol&&ctx?.state==='running'){const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(140,t+.3);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(out.in);o.start(t);o.stop(t+.33)}};
+const zap=ms=>{if(calm()||mic||root.classList.contains('intro'))return;const b=$('mic').getBoundingClientRect(),h=him.svg.getBoundingClientRect();turnTo(b.left+b.width/2>h.left+h.width/2?'right':'left');if(performance.now()-mutedAt<SULK)return;zapEnd=performance.now()+ms;run();pew()};
+const beams=t=>{const s=$('beams'),m=$('mic'),turned=1-(sweepEnd-t)/SWEEP,sweep=turned<1&&!calm(),aimed=!sweep&&t<zapEnd&&!mic,p=showing()?showFx:streak.on?streak.pts:0,wild=calm()?0:sweep?2:p>=100?8:p>=75?2+Math.round((p-75)/5):J.power>.6&&p>=50&&(showing()||t%4000<900)?2:0;
  if(hitEl&&!aimed){hitEl.classList.remove('zapped');hitEl=null}
  if(!aimed&&!wild){if(s.firstChild)s.textContent='';return}
  const eyes=(him.face==='front'?him.front:him.side).eyes.map(e=>{const c=e.g.getScreenCTM();return c&&[e.x*c.a+e.y*c.c+c.e,e.x*c.b+e.y*c.d+c.f]}).filter(Boolean);if(!eyes.length)return;let d='',ends='';
  if(aimed){const b=m.getBoundingClientRect();for(const[x,y]of eyes){const X=b.left+b.width/2-Math.min(150,b.width*.36)+rnd(-4,4),Y=b.top+b.height*.45+rnd(-4,4);d+=`M${x} ${y}L${X} ${Y}`;ends+=`M${Array.from({length:14},(_,k)=>{const a=k/14*6.283,r=k%2?11:rnd(24,38);return X+Math.cos(a)*r+' '+(Y+Math.sin(a)*r)}).join('L')}Z`}if(!hitEl){hitEl=m;m.classList.add('zapped')}}
- else for(let i=0;i<wild;i++){const[x,y]=eyes[i%eyes.length],a=t/1500+i/wild*6.283+Math.sin(t/700+i)*.3;d+=`M${x} ${y}L${x+Math.cos(a)*3000} ${y+Math.sin(a)*3000}`}
+ else for(let i=0;i<wild;i++){const[x,y]=eyes[i%eyes.length],a=sweep?(turned*turned*(3-2*turned)-.25)*6.283:t/1500+i/wild*6.283+Math.sin(t/700+i)*.3;d+=`M${x} ${y}L${x+Math.cos(a)*3000} ${y+Math.sin(a)*3000}`}
  const w=clamp(him.svg.getBoundingClientRect().width/420,.45,1.3)*rnd(.85,1.15);
  s.innerHTML=[['#ff2d6f',22],['#ffe11f',13],['#fff',5]].map(([c,k])=>`<path d="${d}" stroke="${c}" stroke-width="${k*w}" stroke-linecap="round"/>`).join('')+(ends?`<path d="${ends}" fill="#fff" stroke="#ff8a2b" stroke-width="6" stroke-linejoin="round"/>`:'')};
 
@@ -583,6 +591,10 @@ const finale=async()=>{streak.best=100;streak.first=false;streak.stop();const[at
  const glory=()=>{if(!showing())return;crack();burst(him.svg.getBoundingClientRect(),60,innerHeight*.8);fountain(24,1);for(let i=0;i<6;i++)setTimeout(peek,i*140);for(let i=0;i<8;i++)setTimeout(drop,i*110)};
  if(await song(FINALE,[who,...PEOPLE],{[FINALE.length-1]:glory}))speak(pick(who.won).replace('{r}','LEGEND!'))};
 
+// Praise: he faces you and yells the line, and his lasers sweep the page once.
+const PRAISE=[[0,.4,7,'e','PRAISE'],[.5,.2,7,'a','THE'],[.8,1.2,12,'o','HOLLER!']];
+const praise=async from=>{if(calm()){speak('PRAISE THE HOLLER!');return}streak.stop();turnTo('front');sweepEnd=performance.now()+SWEEP;spree(SWEEP,14,0);pew();burst(from,24,320);if(await song(PRAISE,[who]))quietAt=performance.now()+1500};
+
 const cheer=async(level,line)=>{if(calm()){speak(line);return}const notes=CHEERS[level],[at,dur]=notes.at(-1);spree((at+dur)*1000+400,[8,22,42,64,90][level]);burst(him.svg.getBoundingClientRect(),10+level*9,240+level*110);for(let i=0;i<level;i++)setTimeout(peek,i*220);if(await song(notes,[who,...PEOPLE].slice(0,level+1)))speak(line)};
 
 const streak={on:false,typed:false,pts:0,best:0,start:0,last:0,heard:0,peak:0,level:0,shown:0,mult:1,first:true,win:null,
@@ -610,10 +622,10 @@ const streak={on:false,typed:false,pts:0,best:0,start:0,last:0,heard:0,peak:0,le
 
 // Runs on every animation frame. Returns true while there is something left to animate.
 const juice=(t,dt)=>{streak.step(t,dt);const on=t<showEnd,goal=on?showPts:streak.on?streak.pts:0;J.disp=glide(J.disp,goal,dt*(goal?5:2.6));if(J.disp<.02&&!goal)J.disp=0;
- const d=J.disp,zapping=t<zapEnd&&!mic;J.puff=clamp((d-10)/34);J.power=glide(J.power,clamp(((on?showFx:d)-48)/8),dt*7);if(J.power<.01)J.power=0;J.hat=clamp(J.hat+dt*(d>28?1.3:-1.6));J.gold=glide(J.gold,Math.max(J.power,zapping?1:0),dt*9);if(J.gold<.01)J.gold=0;J.eye=Math.max(clamp(d/10)**.6,J.gold*.4);
+ const d=J.disp,firing=t<zapEnd&&!mic||t<sweepEnd;J.puff=clamp((d-10)/34);J.power=glide(J.power,clamp(((on?showFx:d)-48)/8),dt*7);if(J.power<.01)J.power=0;J.hat=clamp(J.hat+dt*(d>28?1.3:-1.6));J.gold=glide(J.gold,Math.max(J.power,firing?1:0),dt*9);if(J.gold<.01)J.gold=0;J.eye=Math.max(clamp(d/10)**.6,J.gold*.4);
  if(!goal&&d<45&&$('crack').firstChild)mend();
  for(const[k,v]of[['puff',J.puff],['gold',J.gold],['fill',on?showFx:streak.on?d:0]])vary(k,v.toFixed(2));
- blast(t);beams(t);crowd(t);return goal>0||streak.on||d>0||J.hat>0||J.gold>0||J.power>0||zapping||peeps.length>0};
+ blast(t);beams(t);crowd(t);return goal>0||streak.on||d>0||J.hat>0||J.gold>0||J.power>0||firing||peeps.length>0};
 
 
 const fit=text=>{const b=$('bub');b.style.width=home!==$('dock')?'':(phone()&&$('sheet').hidden?innerWidth-206:phone()?Math.min(230,innerWidth-130):clamp(text.length*8+60,128,$('dock').offsetWidth+34))+'px';const big=b.clientWidth>420,w=b.clientWidth-(big?100:home===$('dock')?26:64),long=Math.max(...text.split(/\s/).map(x=>x.length));const s=$('say');s.style.fontSize=clamp(Math.min(w/long/.74,Math.sqrt(w*(big?150:74)/text.length)),phone()&&home===$('dock')?13:15,big?46:home===$('dock')?19:30)+'px';const was=s.textContent;b.style.minHeight='';if(!hearing)s.textContent=text;b.style.minHeight=b.offsetHeight+'px';s.textContent=was;place()};
@@ -700,6 +712,7 @@ $('poke').onclick=e=>{if(tugged(e,him.svg))return;hop();go(++pokes%6?pick(who.po
 $('txt').addEventListener('input',()=>{if(!busy&&$('txt').value)streak.voice(performance.now(),.4,.1,true)});
 $('f').onsubmit=e=>{e.preventDefault();streak.stop();const t=$('txt').value.trim();$('txt').blur();go(t?t.toUpperCase().replace(/[.!]*$/,()=>/\?$/.test(t)?'':'!'):"TYPE ME SOMETHING! ANYTHING!")};
 $('shout').onclick=e=>{const m=e.target.closest('.mar'),t=e.target.closest('.big');if(m&&tugged(e,m))return;if(m){hop(m);go(pick(who.banner))}else if(t)go(t.textContent)};
+$('praise').onclick=e=>{touched=true;wake();const b=e.currentTarget;if(!calm())b.querySelectorAll('i').forEach((l,i)=>l.animate([{translate:'0 0',rotate:'0deg'},{translate:'0 -.6em',rotate:'-16deg',color:'#fff'},{translate:'0 0',rotate:'0deg'}],{delay:i*45,duration:460,easing:'cubic-bezier(.16,1,.3,1)'}));praise(b.getBoundingClientRect())};
 $('hand').onclick=e=>{const b=e.target.closest('button');if(b)go(b.firstChild.textContent)};
 $('deal').onclick=deal;deal();
 const hatPic=p=>p.id==='none'?'<svg viewBox="440 90 680 340" aria-hidden="true"><use href="#i-head"/></svg>':`<svg viewBox="-330 -340 660 430" aria-hidden="true"><use href="#hat-${p.id}" x="-330" y="${p.id==='top'?-360:-300}" width="660" height="${p.id==='top'?440:400}"/></svg>`;
